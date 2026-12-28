@@ -17,15 +17,13 @@ The package is distributed as an ES6 module.
 
 ## Usage
 
-### pointsOnPath(path: string, tolerance?: number, distance?: number): PathPoints
+### pointsOnPath(path: string, tolerance?: number, distance?: number): Point[][]
 
-Pass in a SVG path string and get back a `PathPoints` object. A `PathPoints` gives you a list of points (each being a an array of 2 numbers `[x, y]`), and a flag telling you if the path is actually composed of multiple disconnected paths. 
+The result is an array of point sets, one for each non-empty subpath. Each point is an `[x, y]` pair. Draw each set separately to avoid connecting disconnected subpaths.
 
 ```javascript
-PathPoints {
-  points: Point[];
-  continuous: boolean;
-}
+pointsOnPath('M0 0 L10 0 M20 5 L30 5');
+// [[[0, 0], [10, 0]], [[20, 5], [30, 5]]]
 ```
 
 Take this path for example:
